@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>日文旅遊會話複習站</title>
+<meta name="claude:search" content="日文旅遊會話的複習網頁：每天的課程與時間分配、可重新排日期的課程表、句型操練、聽力應答、單字卡間隔複習、文法與量詞速查，每句都有日文發音。畫面像日本車站的站名牌，深藍底配朱紅。也可以叫日文單字卡、句型練習 app、旅遊日語學習計畫。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1526);--ink:light-dark(#151c33,#eef1fa);--mute:light-dark(#56607c,#a9b3cf);--line:light-dark(#d5dae8,#2e3857);--soft:light-dark(#eef1fa,#1a2340);--ai:light-dark(#1d3a80,#1b2f66);--aitx:light-dark(#1d3a80,#a9c0ff);--red:light-dark(#d93a22,#ff6d55);--redbg:light-dark(#d93a22,#c8351f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif;overflow-x:clip;padding-bottom:84px}
+[lang=ja]{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif;font-weight:700}
+rt{font-size:.58em;font-weight:500;color:var(--mute)}.nofuri rt{display:none}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 16px;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button.go{background:var(--redbg);border-color:var(--redbg);color:#fff;font-weight:700}
+button.on{background:var(--ai);border-color:var(--ai);color:#fff}
+textarea{font:14px/1.5 monospace;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink);font-size:16px}
+select,input[type=search],input[type=date]{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:6px 12px;background:var(--bg);font-size:16px;max-width:100%}
+a{color:var(--aitx)}h1,h2,h3{line-height:1.25;margin:0;text-wrap:balance}h2{font-size:26px;margin:36px 0 12px}h3{font-size:19px;margin:24px 0 8px}p{margin:6px 0}
+main{max-width:1040px;margin:auto;padding:0 16px}
+.top{background:var(--ai);color:#fff;padding:20px 16px 34px}.top>div{max-width:1040px;margin:auto}
+.top h1{font-size:21px;font-weight:700}
+.sign{background:#fff;color:#151c33;border-radius:8px;margin-top:16px;overflow:hidden;box-shadow:0 10px 0 #0003}
+.sign .n{padding:18px 16px 12px;text-align:center}.sign .n b{display:block;font-size:clamp(28px,6.4vw,50px);line-height:1.2}.sign .n span{color:#56607c}
+.sign .b{background:#d93a22;height:30px;position:relative}.sign .b:after{content:'';position:absolute;left:50%;top:0;width:44px;height:30px;margin-left:-22px;background:#1d3a80}
+.sign .s{display:grid;grid-template-columns:1fr 1fr;padding:10px 16px 12px;font-size:15px;gap:12px}.sign .s div:last-child{text-align:right}.sign small{display:block;color:#56607c;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0 4px}.stats b{display:block;font-size:clamp(22px,5.4vw,34px);line-height:1.15;font-variant-numeric:tabular-nums}.stats span{font-size:13px;color:var(--mute)}
+@media(max-width:480px){.stats{grid-template-columns:1fr 1fr}}
+.steps{display:grid;gap:6px;margin:12px 0}.steps div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center}.steps b{text-align:right;font-variant-numeric:tabular-nums}.steps span{background:var(--soft);border-radius:6px;padding:8px 12px;position:relative;overflow:hidden}.steps i{position:absolute;inset:0 auto 0 0;background:light-dark(#c9d5f6,#2b4384);z-index:0}.steps em{position:relative;font-style:normal}
+.ln{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.ln [lang=ja]{font-size:20px;line-height:1.75}.ln p{margin:0;color:var(--mute);font-size:15px}
+.nozh .zh{filter:blur(6px)}.nozh .ln:hover .zh,.nozh .ln:focus-within .zh{filter:none}
+.pl{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:var(--soft);border:0;display:grid;place-items:center;color:var(--aitx)}.pl svg{width:18px;height:18px;fill:currentColor}.pl.play{background:var(--redbg);color:#fff}
+.tag{font-size:13px;color:var(--aitx);font-weight:700;margin-right:6px}
+.pat{border-top:4px solid var(--ai);padding-top:12px;margin-top:28px}.pat h3{margin:0;font-size:24px}
+nav{position:fixed;inset:auto 0 0 0;background:var(--bg);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0);z-index:9}
+nav a{flex:1;max-width:150px;text-align:center;padding:10px 2px 12px;text-decoration:none;color:var(--mute);font-weight:700;font-size:15px;border-top:4px solid transparent}nav a.on{color:var(--red);border-color:var(--red)}
+.day{display:grid;grid-template-columns:44px 92px minmax(0,1fr);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:2px 0}.day input{width:24px;height:24px;accent-color:#d93a22;margin:10px}.day time{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}.day.ok span{color:var(--mute);text-decoration:line-through}.day.nx{background:var(--soft)}.day.nx span{font-weight:700}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:12px 0;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;list-style:none}summary::-webkit-details-marker{display:none}summary b{color:var(--red);font-size:18px}summary small{display:block;color:var(--mute);font-size:14px}summary em{font-style:normal;font-size:14px;color:var(--mute)}
+.card{background:var(--soft);border-radius:16px;min-height:300px;padding:28px 18px;display:grid;place-content:center;text-align:center;gap:10px;margin:14px 0}
+.card .big{font-size:clamp(26px,6.5vw,44px);line-height:1.6}.card .hint{color:var(--mute)}
+.btns{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:10px}.btns button{min-height:54px;font-weight:700}
+.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}.f>*{color:var(--ink)}
+.dlg{margin:10px 0;display:grid;gap:10px}.dlg div.m{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;max-width:640px;background:var(--soft);border-radius:14px;padding:10px 12px}.dlg .m.B{margin-left:auto;background:var(--ai);color:#fff;width:92%}.dlg .m.A{width:92%}.dlg .B rt,.dlg .B p{color:#cfdbff}.dlg p{margin:0;font-size:15px;color:var(--mute)}.dlg [lang=ja]{font-size:18px;line-height:1.75}
+.tb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));column-gap:24px}
+.x{color:var(--mute);font-size:14px;text-decoration:line-through}
+.task{background:var(--redbg);color:#fff;padding:16px 18px;border-radius:12px;margin:14px 0}
+#st{font-size:13px;color:#cfdbff}.empty{padding:30px 0;color:var(--mute)}
+footer{font-size:13px;color:var(--mute);margin:44px 0 20px}
+</style></head><body>
+<header class="top"><div><div class="row" style="justify-content:space-between"><h1>日文旅遊會話複習站</h1><span id="st"></span></div><div id="sign"></div></div></header>
+<main id="m"><p class="empty">載入中…</p></main>
+<nav id="nav"><a href="#today">今天</a><a href="#plan">課程表</a><a href="#drill">操練</a><a href="#cards">單字卡</a><a href="#grammar">文法</a></nav>
+<script src="data.js"></script><script src="app.js"></script></body></html>
