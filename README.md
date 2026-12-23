@@ -12,7 +12,7 @@
 
 用瀏覽器開啟網站首頁。要在自己的電腦上跑，在這個資料夾執行 `python3 -m http.server`，再開 `http://localhost:8000`。直接點開 `index.html` 會沒有聲音。
 
-進度存在瀏覽器裡，不會上傳。換裝置時，到「課程表」最下面複製進度碼，再到另一台貼上匯入。
+用 Google 登入後，進度會跟著帳號在手機和電腦間同步。沒登入也能用，進度只存在那台裝置的瀏覽器，可以到「課程表」最下面複製進度碼，再到另一台貼上匯入。
 
 ## 檔案
 
@@ -21,6 +21,9 @@
 | `index.html` | 版面和樣式 |
 | `app.js` | 操作邏輯 |
 | `data.js` | 課程、句型、單字、文法內容，和每句發音在音檔中的位置 |
+| `sync.js`、`config.js` | Google 登入和進度同步（Firebase） |
+| `firestore.rules` | 資料庫權限：只能讀寫自己的進度 |
+| `vendor/` | Firebase JavaScript SDK 13.5.0（Apache License 2.0） |
 | `audio/` | 各單元的發音 |
 
 ## 發音來源

@@ -1,0 +1,15 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /progress/{uid} {
+      function mine() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      allow read, delete: if mine();
+      allow create, update: if mine()
+        && request.resource.data.keys().hasOnly(['s'])
+        && request.resource.data.s is string
+        && request.resource.data.s.size() < 200000;
+    }
+  }
+}

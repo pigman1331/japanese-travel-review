@@ -10,19 +10,31 @@ const today=()=>iso(new Date()),add=(s,n)=>{const d=dt(s);d.setDate(d.getDate()+
 const fmt=s=>{const d=dt(s);return `${d.getMonth()+1}/${d.getDate()}（${'日一二三四五六'[d.getDay()]}）`};
 /* state: every item carries its own edit time so two devices can be merged */
 const KEY='jp-review-1',base=()=>({done:Object.fromEntries(Object.entries(D.done).map(([k,d])=>[k,{d,t:1}])),cards:{},set:{per:6,cny:1,trip:'',furi:1,zh:1,slow:0,t:1}});
-let S=base();
+let S=base(),acct='',cloud=null;const lkey=()=>KEY+(acct?':'+acct:'');
+/* anything that comes from outside (a pasted code, the cloud) is checked before it is merged */
+const clean=v=>{const dd=/^(\d{4}-\d\d-\d\d)?$/,ok=g=>Object.fromEntries(Object.entries(v?.[g]||{}).filter(([,e])=>e&&dd.test(e.d)&&Number.isFinite(e.t)).map(([k,e])=>[k,g==='cards'?{b:Math.min(5,Math.max(0,e.b|0)),d:e.d,t:e.t}:{d:e.d,t:e.t}])),o={done:ok('done'),cards:ok('cards')},s=v?.set;
+ if(s&&Number.isFinite(s.t))o.set={per:[3,4,5,6,7].includes(s.per)?s.per:6,cny:s.cny?1:0,trip:dd.test(s.trip)?s.trip:'',furi:s.furi?1:0,zh:s.zh?1:0,slow:s.slow?1:0,t:s.t};return o};
 const merge=(a,b)=>{let ch=false;for(const g of['done','cards'])for(const[k,v]of Object.entries(b?.[g]||{}))if(!a[g][k]||v.t>a[g][k].t){a[g][k]={...v};ch=true}if(b?.set&&b.set.t>a.set.t){a.set={...a.set,...b.set};ch=true}return ch};
-try{merge(S,JSON.parse(localStorage.getItem(KEY)))}catch{}
+try{merge(S,JSON.parse(localStorage.getItem(lkey())))}catch{}
 let ref=null,ready=false,tm=0;
 const status=t=>{$('#st').textContent=t};
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-const push=async()=>{if(!ref||!ready)return;try{await ref.set({s:JSON.stringify(S)});status('進度已同步')}catch{status('只存在這台裝置')}};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}clearTimeout(tm);tm=setTimeout(push,1200)};
-const connect=async()=>{const c=window.claude;if(!c?.use){status('只存在這台裝置');return}
+const push=async()=>{if(cloud)return cloud.sync();if(!ref||!ready)return;try{await ref.set({s:JSON.stringify(S)});status('進度已同步')}catch{status('只存在這台裝置')}};
+const save=()=>{try{localStorage.setItem(lkey(),JSON.stringify(S))}catch{}clearTimeout(tm);tm=setTimeout(push,1200)};
+const connect=async()=>{const c=window.claude;if(!c?.use&&window.FIREBASE)return account();if(!c?.use){status('只存在這台裝置');return}
  try{const[db,user]=await Promise.all([c.use('db'),c.use('user')]);const id=user&&await user.id();if(!db||!id){status('只存在這台裝置');return}
  ref=db.doc(`data/users/${id}/progress`);
- ref.onSnapshot(s=>{const v=s.exists?JSON.parse(s.data().s||'{}'):null;const ch=v&&merge(S,v);if(ch){try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}if(!busy)render()}
+ ref.onSnapshot(s=>{const v=s.exists?JSON.parse(s.data().s||'{}'):null;const ch=v&&merge(S,v);if(ch){try{localStorage.setItem(lkey(),JSON.stringify(S))}catch{}if(!busy)render()}
   if(s.metadata?.fromCache)return;const first=!ready;ready=true;status('進度已同步');if(first&&(!v||!same(v,S)))push()},()=>status('只存在這台裝置'))}catch{status('只存在這台裝置')}};
+/* account: sign in with Google, progress follows the account (GitHub version only) */
+const account=async()=>{const b=document.createElement('button');b.id='acct';b.textContent='用 Google 登入';b.disabled=true;$('#st').after(b);status('登入後可跨裝置同步');
+ try{const{start}=await import('./sync.js');cloud=await start(window.FIREBASE,{
+  enter(uid){if(acct===uid)return;const guest=acct?null:S;acct=uid;S=base();try{merge(S,clean(JSON.parse(localStorage.getItem(lkey()))))}catch{}if(guest)merge(S,guest);try{localStorage.setItem(lkey(),JSON.stringify(S));localStorage.removeItem(KEY)}catch{}render()},
+  leave(){if(!acct)return;clearTimeout(tm);acct='';S=base();try{merge(S,clean(JSON.parse(localStorage.getItem(KEY))))}catch{}render()},
+  read:()=>JSON.stringify(S),
+  take(s,uid){if(uid!==acct)return;let v;try{v=clean(JSON.parse(s))}catch{return}if(merge(S,v)){try{localStorage.setItem(lkey(),JSON.stringify(S))}catch{}if(!busy)render()}},
+  status,button:(t,on)=>{b.textContent=t;b.disabled=!on}})
+  b.onclick=()=>cloud.toggle()}catch{status('登入功能載不到，進度先存在這台裝置')}};
 /* audio: one file per unit; a clip is cut out and played as its own sound so slow mode keeps its pitch */
 const bufs={},urls={},el=new Audio();let ac=null,cur=null,busy=false;
 const load=u=>bufs[u]??=(async()=>{const r=await fetch(`audio/${u}.mp3`);if(!r.ok)throw 0;ac??=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,24000);return ac.decodeAudioData(await r.arrayBuffer())})().catch(e=>{delete bufs[u];throw e});
@@ -118,8 +130,7 @@ const auto=()=>{const b=$('.card .pl:last-of-type');const all=document.querySele
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset,d=V.dr,c=V.cd;
  if(x.a)return void play(x.a,b);
  if(b.id==='ex'){const v=JSON.stringify(S);$('#code').value=v;navigator.clipboard?.writeText(v).then(()=>{$('#imr').textContent='已複製'},()=>{$('#code').select();$('#imr').textContent='請手動複製上面的文字'});return}
- if(b.id==='im'){let m='進度碼不完整，請重新複製';try{const v=JSON.parse($('#code').value.trim()),dd=/^(\d{4}-\d\d-\d\d)?$/,ok=g=>Object.fromEntries(Object.entries(v[g]||{}).filter(([,e])=>dd.test(e?.d)&&Number.isFinite(e.t)));
-  if(!v.done||!v.cards)throw 0;merge(S,{done:ok('done'),cards:ok('cards')});save();render();m='匯入完成'}catch{}$('#imr').textContent=m;return}
+ if(b.id==='im'){let m='進度碼不完整，請重新複製';try{const v=JSON.parse($('#code').value.trim());if(!v.done||!v.cards)throw 0;const x=clean(v);merge(S,{done:x.done,cards:x.cards});save();render();m='匯入完成'}catch{}$('#imr').textContent=m;return}
  if(x.t){S.set[x.t]=S.set[x.t]?0:1;S.set.t=Date.now();save();return render()}
  if(x.h){location.hash=x.h;return}
  if(x.done)return toggle(x.done,true);
